@@ -1,4 +1,5 @@
 import type { StatsDisplayProps } from "../../types";
+import CharacterCounter from "../CharacterCounter/CharacterCounter";
 
 export default function StatsDisplay({
 	stats,
@@ -7,8 +8,8 @@ export default function StatsDisplay({
 	return (
 		<div className="w-full bg-white px-4 py-8 bg-white border border-gray-300 rounded-lg">
 			<div
-				className={`grid ${
-					showReadingTime ? "grid-cols-3" : "grid-cols-2"
+				className={`grid grid-cols-1 ${
+					showReadingTime ? "md:grid-cols-3" : "md:grid-cols-2"
 				} text-center`}>
 				<div>
 					<p>Character</p>
@@ -21,10 +22,11 @@ export default function StatsDisplay({
 				{showReadingTime && (
 					<div>
 						<p>Reading Time</p>
-						<p className="text-xl">{stats.readingTime}</p>
+						<p className="text-xl">{stats.readingTime} min</p>
 					</div>
 				)}
 			</div>
+			<CharacterCounter minWords={25} maxWords={100} />
 		</div>
 	);
 }
