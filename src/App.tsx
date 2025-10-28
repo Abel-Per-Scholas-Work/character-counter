@@ -44,7 +44,11 @@ function App() {
 	return (
 		<main className="bg-slate-300">
 			<section className="h-screen max-w-[85rem] mx-auto flex flex-col justify-center items-center gap-y-4">
-				<TextInput onTextChange={handleChange} />
+				<TextInput
+					onTextChange={handleChange}
+					placeholder="I know what you did yesterday..."
+					initialValue=""
+				/>
 				<StatsDisplay stats={stats} />
 			</section>
 		</main>

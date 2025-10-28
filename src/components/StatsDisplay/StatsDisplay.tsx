@@ -17,7 +17,12 @@ export default function StatsDisplay({
 				</div>
 				<div>
 					<p>Words</p>
-					<p className="text-xl">{stats.wordCount}</p>
+					<p
+						className={`text-xl ${
+							stats.wordCount === 0 ? "text-red-800" : ""
+						}`}>
+						{stats.wordCount}
+					</p>
 				</div>
 				{showReadingTime && (
 					<div>
