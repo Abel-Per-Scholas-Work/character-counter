@@ -43,7 +43,7 @@ function App() {
 	};
 	return (
 		<main className="bg-slate-300">
-			<section className="h-screen max-w-[85rem] mx-auto flex flex-col justify-center items-center row-y-4">
+			<section className="h-screen max-w-[85rem] mx-auto flex flex-col justify-center items-center gap-y-4">
 				<TextInput onTextChange={handleChange} />
 				<StatsDisplay stats={stats} />
 			</section>
