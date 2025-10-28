@@ -16,7 +16,7 @@ export default function CharacterCounter({
 				</div>
 				{targetReadingTime && (
 					<div>
-						<p>{targetReadingTime} min</p>
+						<p>Time: {targetReadingTime} min</p>
 					</div>
 				)}
 			</div>

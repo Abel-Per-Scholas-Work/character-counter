@@ -26,7 +26,7 @@ export default function StatsDisplay({
 					</div>
 				)}
 			</div>
-			<CharacterCounter minWords={25} maxWords={100} />
+			<CharacterCounter minWords={25} maxWords={100} targetReadingTime={3} />
 		</div>
 	);
 }
