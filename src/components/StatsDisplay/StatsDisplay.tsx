@@ -5,10 +5,10 @@ export default function StatsDisplay({
 	showReadingTime = true,
 }: StatsDisplayProps) {
 	return (
-		<div className="w-full bg-white p-4 bg-white border border-gray-300 rounded-lg">
+		<div className="w-full bg-white px-4 py-8 bg-white border border-gray-300 rounded-lg">
 			<div
 				className={`grid ${
-					showReadingTime ? "grid-col-3" : "grid-col-2"
+					showReadingTime ? "grid-cols-3" : "grid-cols-2"
 				} text-center`}>
 				<div>
 					<p>Character</p>
