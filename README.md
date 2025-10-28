@@ -1,73 +1,43 @@
-# React + TypeScript + Vite
+# State & Event Word Count
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is an app that will help provide immediate feedback about the content length and estimated reading time, helping writers meet specific content requirements.
 
-Currently, two official plugins are available:
+## Components
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### TextInput Component
 
-## React Compiler
+A component that creates a TextArea Element and it takes three props:
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- **OnTextChange**: A function that track the changes on the input
+- **Placeholder**: Placeholder text (optional)
+- **initialValue**: Initial Text (optional)
 
-## Expanding the ESLint configuration
+**Example**
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+`<TextInput onTextChange={handleChange} placeholder="I know what you did last summer" initialValue=""/>`
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### StatsDisplay Component
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+A component that show the stats on character, word count and show reading time. Its props are:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **stats**: is an object that containe the character, word count and reading time.
+  `stats { characterCount: 0, wordCount: 0, readingTime: 0}`
+- **showReadingTime**: display the reading time if true and hide when false.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Stats props has three properties, one of those property is the **readTime** measured in minutes, the value of it is determined by taking the word count and dividing it with **200**. (_200 is the average word a person can read with in a minute_)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+**Example**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+`<StatsDisplay stats={stats} showReadingTime={false} />`
+
+## CharacterCounter
+
+A component that display Max and Min word count and a target reading time in minutes: it take three props:
+
+- **minWords**: min words for an article
+- **maxWords**: max words for an article
+- **targetReadingTime**: a target time in minute
+
+**Example**
+
+`<CharacterCounter minWords={25} maxWords={100} targetReadingTime={3} />`
