@@ -1,12 +1,17 @@
 import type { StatsDisplayProps } from "../../types";
-import CharacterCounter from "../CharacterCounter/CharacterCounter";
 
 export default function StatsDisplay({
 	stats,
+	minWords,
+	maxWords,
+	targetReadingTime,
 	showReadingTime = true,
 }: StatsDisplayProps) {
+	const hours: number = Math.floor(stats.readingTime / 60);
+	const minutes: number = Math.round(stats.readingTime % 60);
+
 	return (
-		<div className="w-full bg-white px-4 py-8 bg-white border border-gray-300 rounded-lg">
+		<>
 			<div
 				className={`grid grid-cols-1 ${
 					showReadingTime ? "md:grid-cols-3" : "md:grid-cols-2"
@@ -18,8 +23,19 @@ export default function StatsDisplay({
 				<div>
 					<p>Words</p>
 					<p
-						className={`text-xl ${
-							stats.wordCount === 0 ? "text-red-800" : ""
+						className={`text-xl text-green-800 ${
+							minWords
+								? minWords > stats.wordCount
+									? "text-red-800"
+									: ""
+								: "text-black"
+						}
+						${
+							maxWords
+								? maxWords < stats.wordCount
+									? "text-red-800"
+									: ""
+								: "text-black"
 						}`}>
 						{stats.wordCount}
 					</p>
@@ -27,11 +43,19 @@ export default function StatsDisplay({
 				{showReadingTime && (
 					<div>
 						<p>Reading Time</p>
-						<p className="text-xl">{stats.readingTime} min</p>
+						<p
+							className={`text-xl ${
+								targetReadingTime
+									? targetReadingTime < stats.wordCount
+										? "text-red-800"
+										: ""
+									: "text-black"
+							}`}>
+							{hours}:{minutes > 10 ? minutes : `0${minutes}`}
+						</p>
 					</div>
 				)}
 			</div>
-			<CharacterCounter minWords={25} maxWords={100} targetReadingTime={3} />
-		</div>
+		</>
 	);
 }

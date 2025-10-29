@@ -12,6 +12,9 @@ export interface TextStats {
 
 export interface StatsDisplayProps {
 	stats: TextStats;
+	minWords?: number;
+	maxWords?: number;
+	targetReadingTime?: number; // in minutes
 	showReadingTime?: boolean;
 }
 

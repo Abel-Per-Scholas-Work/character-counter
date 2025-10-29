@@ -20,19 +20,20 @@ A component that creates a TextArea Element and it takes three props:
 
 A component that show the stats on character, word count and show reading time. Its props are:
 
-- **stats**: is an object that containe the character, word count and reading time.
+- **stats**: is an object that contain the character, word count and reading time.
   `stats { characterCount: 0, wordCount: 0, readingTime: 0}`
 - **showReadingTime**: display the reading time if true and hide when false.
-
-Stats props has three properties, one of those property is the **readTime** measured in minutes, the value of it is determined by taking the word count and dividing it with **200**. (_200 is the average word a person can read with in a minute_)
+- **minWords**: min words for an article (props from parent, optional)
+- **maxWords**: max words for an article (props from parent, optional)
+- **targetReadingTime**: a target time in minute (props from parent, optional)
 
 **Example**
 
-`<StatsDisplay stats={stats} showReadingTime={false} />`
+`<StatsDisplay stats={stats} minWords={minWords} maxWords={maxWords} />`
 
 ## CharacterCounter
 
-A component that display Max and Min word count and a target reading time in minutes: it take three props:
+A parent component for TextInput and StatsDisplay component; it take three props:
 
 - **minWords**: min words for an article
 - **maxWords**: max words for an article

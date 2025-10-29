@@ -19,3 +19,5 @@ export const TextInput: React.FC<TextInputProps> = ({
 		</div>
 	);
 };
+
+export default TextInput;
